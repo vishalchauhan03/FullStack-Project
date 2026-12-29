@@ -1,0 +1,123 @@
+/* Container */
+.sme-container {
+  margin: 20px 0;
+  padding: 0 60px;
+  font-family: Arial, sans-serif;
+}
+
+/* Page Title */
+.page-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #003366;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #fff;
+  border-bottom: 2px solid #002147;
+}
+
+/* Form */
+.sme-form {
+  display: block;
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.required {
+  color: red;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 2px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.date-input {
+  width: auto;
+}
+
+/* Time row */
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-select {
+  width: auto;
+}
+
+.text-danger {
+  font-size: 12px;
+  color: red;
+  margin-top: 5px;
+}
+
+/* Submit Button */
+.btn-submit {
+  background-color: #002147;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-submit:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Modal */
+.modal-header {
+  background-color: #003366;
+  color: #fff;
+}
+
+.modal-footer .btn-primary {
+  background-color: #002147;
+}
+
+.modal-footer .btn-secondary {
+  background-color: #ccc;
+  color: #000;
+}

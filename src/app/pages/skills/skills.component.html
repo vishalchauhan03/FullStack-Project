@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="heading-strip mb-4">
+    <h2 class="heading-text">SKILL TRAINING</h2>
+  </div>
+  <div class="skills-container"> <!-- video-list.component.html -->
+  <div class="video-grid">
+    <div *ngFor="let video of videos" class="video-box" (click)="openPlayer(video)">
+      <img [src]="video.thumbnailUrl" alt="{{ video.title }}" />
+      <p>{{ video.title }}</p>
+    </div>
+  </div>
+
+  <!-- Modal Video Player -->
+  <div class="video-modal" *ngIf="selectedVideo" (click)="closePlayer()">
+
+    <div class="modal-content">
+      <button class="close-btn" (click)="closePlayer()">×</button>
+      <video controls autoplay [src]="selectedVideo.videoUrl"></video>
+    </div>
+  </div>
+  <div class="documents-btn">
+    <a href="https://capgemini.sharepoint.com/sites/next-store/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2Fnext%2Dstore%2FShared%20Documents%2F01%20University%2FGenerative%20AI%20Campus%2FGitHub%20Copilot%2FMicrosoft%20GitHub%20Copilot%20for%20SWE%5FAdditional%20Hands%2Don%20Tutorial%2Epdf&parent=%2Fsites%2Fnext%2Dstore%2FShared%20Documents%2F01%20University%2FGenerative%20AI%20Campus%2FGitHub%20Copilot&p=true&ga=1"
+      target="_blank">
+      <button class="btn">Skills Training Technical Documents </button>
+    </a>
+  </div>
+
+  </div>
+</div>

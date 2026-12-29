@@ -1,0 +1,84 @@
+<div class="container mt-4">
+    <!-- Blue Heading Strip with Text -->
+    <div class="heading-strip mb-4">
+        <h2 class="heading-text">AD SALES</h2>
+    </div>
+
+    <div class="container text-center mt-5">
+        <h2>Complete the <span class="highlight-basic">Basic</span> level first to access higher levels</h2>
+
+
+        <div class="button-container mt-4">
+            <!-- Always enabled -->
+            <button class="btn btn-primary mx-2" (click)="openInstructions('basic')">Basic</button>
+
+            <!-- Disabled until Basic is passed -->
+            <div class="hint-wrapper-below mx-2" [class.locked]="!hasPassedBasic"
+                [attr.data-hint]="!hasPassedBasic ? 'Complete the Basic level to unlock access to Intermediate.' : 'Start Intermediate test'">
+                <button class="btn btn-warning" [disabled]="!hasPassedBasic"
+                    (click)="openInstructions('intermediate')">
+                    Intermediate
+                </button>
+            </div>
+
+            <!-- Disabled until Basic is passed -->
+            <div class="hint-wrapper-below mx-2" [class.locked]="!hasPassedBasic"
+                [attr.data-hint]="!hasPassedBasic ? 'Complete the Intermediate to unlock access to Expert.' : 'Start Expert test'">
+                <button class="btn btn-success mx-2" [disabled]="!hasPassedBasic" (click)="openInstructions('expert')">
+                    Expert
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Back Button Right-Aligned -->
+        <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-secondary" (click)="goBack()">Back</button>
+        </div>
+    </div>
+</div>
+
+<!-- Instructions Modal -->
+<div class="modal fade custom-instructions-modal" [class.show]="showInstructionsModal"
+    [style.display]="showInstructionsModal ? 'block' : 'none'" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered custom-width">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{ levelTitle }} Test Instructions</h5>
+                <button type="button" class="btn-close" aria-label="Close" (click)="cancelInstructions()"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Plain text list of instructions -->
+                <ul class="text-start mb-4">
+                    <li *ngFor="let item of instructionsText">{{ item }}</li>
+                </ul>
+
+                <!-- ✅ Single checkbox for agreement -->
+                <form [formGroup]="instructionsForm" class="text-start">
+                    <div class="form-check mt-3">
+                        <input id="agree" type="checkbox" class="form-check-input" formControlName="agree">
+                        <label class="form-check-label" for="agree">
+                            I have read and agree to all the above instructions.
+                        </label>
+                        <div class="text-danger small mt-1" *ngIf="agree.invalid && agree.touched">
+                            Please confirm that you agree.
+                        </div>
+                    </div>
+                </form>
+
+                <div class="alert alert-info mt-3">
+                    Once you proceed, the timer will start and your responses will be recorded for scoring.
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" (click)="cancelInstructions()">Cancel</button>
+                <button class="btn btn-primary" [disabled]="instructionsForm.invalid"
+                    (click)="proceedToTest()">Proceed</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showInstructionsModal"></div>

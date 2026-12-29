@@ -1,0 +1,198 @@
+<div class="container mt-4">
+  <!-- Heading -->
+  <div class="heading-strip mb-4">
+    <h2 class="heading-text">AD SALES INTERMEDIATE</h2>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'take-test'" (click)="setActiveTab('take-test')">
+        Take Test
+      </button>
+    </li>
+    <li class="nav-item">
+      <!-- 🚫 Disabled until submitted -->
+      <button class="nav-link" [class.active]="activeTab === 'revisions'" [class.disabled]="!submitted"
+        [attr.aria-disabled]="!submitted" (click)="setActiveTab('revisions')">
+        Revisions
+      </button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'results'" (click)="setActiveTab('results')">
+        Results
+      </button>
+    </li>
+  </ul>
+
+  <!-- Take Test Tab Content -->
+  <div *ngIf="activeTab === 'take-test'" class="mt-3">
+
+    <!-- ✅ AFTER SUBMISSION: show only the message -->
+    <div *ngIf="submitted" class="alert alert-success" role="status">
+      <strong>Your test has been completed.</strong>
+    </div>
+
+    <!-- ✅ BEFORE SUBMISSION: show full test UI -->
+    <ng-container *ngIf="!submitted">
+      <!-- Timer + header -->
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div><strong>Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</strong></div>
+
+        <div class="badge bg-danger text-white fs-5 px-2 py-2 shadow-sm" aria-live="polite" aria-label="Time remaining">
+          ⏱ {{ formatTime(remainingSeconds) }}
+        </div>
+
+      </div>
+
+      <h5 *ngIf="currentQuestion">{{ currentQuestion.question }}</h5>
+      <p><em>{{ currentQuestion?.type === 'single' ? 'Choose one' : 'Choose all that apply' }}</em></p>
+
+      <!-- Options -->
+      <div *ngFor="let option of currentQuestion?.options; let i = index" class="form-check">
+        <input [type]="currentQuestion?.type === 'single' ? 'radio' : 'checkbox'" class="form-check-input"
+          [name]="'question' + currentQuestionIndex" [value]="option"
+          (change)="selectOption(option, currentQuestion?.type)" [checked]="isOptionSelected(option)"
+          [id]="'opt-' + currentQuestionIndex + '-' + i" />
+        <label class="form-check-label" [for]="'opt-' + currentQuestionIndex + '-' + i">{{ option }}</label>
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-3">
+        <button class="btn btn-secondary me-2" *ngIf="currentQuestionIndex > 0"
+          (click)="previousQuestion()">Back</button>
+        <button class="btn btn-primary me-2" *ngIf="currentQuestionIndex < questions.length - 1"
+          (click)="nextQuestion()">Next</button>
+        <button class="btn btn-success" *ngIf="currentQuestionIndex === questions.length - 1"
+          (click)="requestSubmit()">Submit</button>
+      </div>
+    </ng-container>
+  </div>
+
+
+
+  <!-- Info message -->
+  <div class="alert alert-warning mt-3" *ngIf="!submitted">
+    Revisions will be available <strong>after you submit</strong> the test.
+  </div>
+</div>
+
+<!-- Revisions (only after submission) -->
+<div *ngIf="activeTab === 'revisions'" class="mt-3 mx-5 px-4">
+  <h5>Revision Questions &amp; Answers</h5>
+  <ul>
+    <li *ngFor="let item of revisionData">
+      <strong>{{ item.question }}</strong><br />
+      <em>Answer: {{ item.answer }}</em>
+    </li>
+  </ul>
+</div>
+
+<!-- Results -->
+<div *ngIf="activeTab === 'results'" class="mt-3 mx-5 px-4">
+  <h5>Test Results</h5>
+
+  <div *ngIf="scoreSummary; else noScoreYet" class="mb-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <p class="mb-0"><strong>Score:</strong> {{ scoreSummary.correct }} / {{ scoreSummary.total }} ({{
+        scoreSummary.percentage }}%)
+      </p>
+
+      <!-- ✅ Retake button -->
+      <button class="btn btn-outline-primary me-2" (click)="retakeTest()">
+        Retake Test
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+  <ng-template #noScoreYet>
+    <p class="text-muted">No submission yet. Complete the test and submit to see your score.</p>
+  </ng-template>
+
+  <!-- Per-question breakdown -->
+  <div *ngIf="perQuestionResult.length > 0">
+    <h6>Breakdown</h6>
+    <ul class="list-group">
+      <li *ngFor="let r of perQuestionResult" class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <strong>{{ r.question }}</strong>
+          <span [class.text-success]="r.isCorrect" [class.text-danger]="!r.isCorrect">
+            {{ r.isCorrect ? 'Correct' : 'Incorrect' }}
+          </span>
+        </div>
+        <div class="mt-1">
+          <small><strong>Your Answer:</strong> {{ r.selected.length ? r.selected.join(', ') : '—' }}</small><br />
+          <small><strong>Correct Answer:</strong> {{ r.correct.join(', ') }}</small>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Back button -->
+<div class="d-flex justify-content-end mt-3 me-5 content pb-5">
+  <button class="btn btn-secondary" routerLink="/business/certification">Back</button>
+</div>
+
+<!-- ✅ Confirm Submit Modal (Angular-controlled; no Bootstrap JS required) -->
+<div class="modal fade" [class.show]="showConfirmSubmitModal"
+  [style.display]="showConfirmSubmitModal ? 'block' : 'none'" aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Submit Test</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="cancelSubmit()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit?</p>
+        <p class="text-muted"><small>After submitting, you’ll be taken to the <strong>Results</strong> tab to see your
+            score.</small></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" (click)="cancelSubmit()">Cancel</button>
+        <button class="btn btn-success" (click)="confirmSubmit()">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Top-Center Modal reused for tab-switch AND route-leave -->
+<div class="modal custom-top-center-modal"
+     [class.show]="showTabSwitchModal"
+     [style.display]="showTabSwitchModal ? 'block' : 'none'"
+     aria-modal="true" role="dialog" aria-labelledby="leaveTestTitle">
+  <div class="modal-dialog">
+    <div class="modal-content shadow">
+      <div class="modal-header">
+        <h5 id="leaveTestTitle" class="modal-title">
+          {{ pendingLeaveReason === 'route-leave' ? 'Leave Page?' : 'Leave Test?' }}
+        </h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="onStayOnTest()"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-1">
+          {{ pendingLeaveReason === 'route-leave'
+             ? 'You are about to navigate away from this test.'
+             : 'You are switching away from the test.' }}
+        </p>
+        <small class="text-muted">
+          Your test will be <strong>submitted immediately</strong>
+          {{ pendingLeaveReason === 'tab-switch' && pendingTab ? ' and you will be taken to the ' + (pendingTab === 'revisions' ? 'Revisions' : 'Results') + ' tab.' : ' and your navigation will continue.' }}
+        </small>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" (click)="onStayOnTest()">Stay on Test</button>
+        <button class="btn btn-danger" (click)="confirmTabSwitch()">Submit & Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showTabSwitchModal"></div>

@@ -1,0 +1,55 @@
+<!-- Page Title -->
+<div class="heading-strip mb-4">
+    <h2 class="heading-text">NBCU HISTORY</h2>
+</div>
+
+
+<div class="container">
+
+    <div class="container mt-4 px-5">
+        <div class="container-fluid content-wrapper">
+            <div class="row">
+                <div class="col-md-3">
+                    <!-- Timeline with dates -->
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        <div class="dates-list">
+                            <div *ngFor="let item of timelineItems; let i = index" [class.active]="currentIndex === i"
+                                class="date-item" (click)="currentIndex = i">
+                                <span class="year">{{item.year}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <!-- Content area with navigation -->
+                    <div class="content-container">
+                        <div class="nav-arrow top" [class.disabled]="currentIndex === 0">
+                            <button class="btn btn-link" (click)="navigateUp()">
+                                <i class="bi bi-chevron-up fs-1"></i>
+                            </button>
+                        </div>
+
+                        <div class="timeline-content" *ngIf="timelineItems[currentIndex]">
+                            <div class="image-container">
+                                <img [src]="timelineItems[currentIndex].image" [alt]="timelineItems[currentIndex].title"
+                                    class="img-fluid">
+                            </div>
+                            <div class="content-text">
+                                <h3>{{timelineItems[currentIndex].title}}</h3>
+                                <p>{{timelineItems[currentIndex].description}}</p>
+                            </div>
+                        </div>
+
+                        <div class="nav-arrow bottom" [class.disabled]="currentIndex === timelineItems.length - 1">
+                            <button class="btn btn-link" (click)="navigateDown()">
+                                <i class="bi bi-chevron-down fs-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

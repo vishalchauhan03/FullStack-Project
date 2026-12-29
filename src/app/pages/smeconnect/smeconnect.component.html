@@ -1,0 +1,91 @@
+<div class="sme-container">
+  <!-- Page Title -->
+  <h2 class="page-title">{{ activeTab === 'sme' ? 'SME CONNECT' : 'CHANGE REQUEST' }}</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'sme'" (click)="setActiveTab('sme')">SME CONNECT</button>
+    <button class="tab" [class.active]="activeTab === 'change'" (click)="setActiveTab('change')">CHANGE REQUEST</button>
+  </div>
+
+  <form (ngSubmit)="onSubmit(smeForm)" #smeForm="ngForm" novalidate *ngIf="activeTab === 'sme'" class="sme-form">
+    <!-- Subject -->
+    <div class="form-group">
+      <label for="subject">Subject <span class="required">*</span></label>
+      <select id="subject" name="subject" [(ngModel)]="form.subject" required #subject="ngModel">
+        <option value="" disabled selected>--select a subject--</option>
+        <option value="adsales">AdSales</option>
+        <option value="marketing">Marketing</option>
+        <option value="finance">Finance</option>
+        <option value="hr">Human Resources</option>
+        <option value="it">IT Support</option>
+      </select>
+      <div *ngIf="subject.invalid && subject.touched" class="text-danger">Subject is required.</div>
+    </div>
+
+    <!-- Question -->
+    <div class="form-group">
+      <label for="question">Question <span class="required">*</span></label>
+      <input type="text" id="question" name="question" [(ngModel)]="form.question" required #question="ngModel">
+      <div *ngIf="question.invalid && question.touched" class="text-danger">Question is required.</div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="description">Description <span class="required">*</span></label>
+      <textarea id="description" name="description" rows="4" [(ngModel)]="form.description" required #description="ngModel"></textarea>
+      <div *ngIf="description.invalid && description.touched" class="text-danger">Description is required.</div>
+    </div>
+
+    <!-- Setup Date with SME -->
+    <div class="form-group">
+      <label>Setup Date with SME <span class="required">*</span></label>
+      <input type="date" id="setupDate" [(ngModel)]="form.setupDate" name="setupDate" required #setupDate="ngModel" class="date-input">
+      <div *ngIf="setupDate.invalid && setupDate.touched" class="text-danger">Setup date is required.</div>
+    </div>
+
+    <!-- Setup Time with SME -->
+    <div class="form-group">
+      <label>Setup Time with SME <span class="required">*</span></label>
+      <div class="time-row">
+        <select [(ngModel)]="form.hour" name="hour" required #hour="ngModel" class="time-select">
+          <option *ngFor="let h of hours">{{ h }}</option>
+        </select>
+        <span>:</span>
+        <select [(ngModel)]="form.minute" name="minute" required #minute="ngModel" class="time-select">
+          <option *ngFor="let m of minutes">{{ m }}</option>
+        </select>
+        <label><input type="radio" name="ampm" value="am" [(ngModel)]="form.ampm"> AM</label>
+        <label><input type="radio" name="ampm" value="pm" [(ngModel)]="form.ampm"> PM</label>
+      </div>
+      <div *ngIf="(hour.invalid || minute.invalid) && (hour.touched || minute.touched)" class="text-danger">Setup time is required.</div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-submit" (click)="validateAndOpenModal(smeForm)">SUBMIT</button>
+  </form>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade" id="confirmSubmitModal" tabindex="-1" aria-labelledby="confirmSubmitLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmSubmitLabel">Confirm Submission</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Do you want to submit the form?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" (click)="confirmSubmit()">Yes</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Request Form -->
+  <form (ngSubmit)="onSubmit(changeRequest)" #changeRequest="ngForm" novalidate *ngIf="activeTab === 'change'" class="sme-form">
+
+  </form>
+</div>

@@ -1,0 +1,68 @@
+<div class="contribute-container">
+  <h2 class="page-title">CONTRIBUTE</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'business'" (click)="setTab('business')">BUSINESS</button>
+    <button class="tab" [class.active]="activeTab === 'questionnaire'"
+      (click)="setTab('questionnaire')">QUESTIONNAIRE</button>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="activeTab">
+    <form [formGroup]="contributeForm" (ngSubmit)="onSubmit()" class="contribute-form">
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" />
+      </div>
+
+      <!-- Domain -->
+      <div class="form-group">
+        <label for="domain">Domain<span class="required">*</span></label>
+        <select id="domain" formControlName="domain">
+          <option *ngFor="let domain of domains" [value]="domain">{{ domain }}</option>
+        </select>
+      </div>
+
+      <!-- Ad Sales Applications -->
+      <div class="form-group">
+        <label for="adSalesApp">Ad Sales Applications <span class="required">*</span></label>
+        <select id="adSalesApp" formControlName="adSalesApp" required>
+          <option value="">Select an application</option>
+          <option *ngFor="let app of adSalesApps" [value]="app">{{ app }}</option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description <span class="required">*</span></label>
+        <textarea id="description" formControlName="description" rows="4" required></textarea>
+      </div>
+
+      <!-- File Upload -->
+      <div class="form-group">
+        <label>Choose file to attach</label>
+        <input type="file" (change)="onFileSelect($event)" />
+        <button type="button" class="btn-upload" (click)="onUpload()">Upload</button>
+        <small>File must not be more than 40 MB.</small>
+        <small>Allowed file types : .jpg, .jpeg, .png, .txt, .pdf, .doc, .docx, .ppt, .pptx, .xls, .xlsx, .tar,
+          .zip</small>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-submit" [disabled]="contributeForm.invalid">SUBMIT</button>
+    </form>
+  </div>
+
+  <!-- Additional Links -->
+  <div class="extra-links">
+    <a href="https://capgemini.sharepoint.com/sites/next-store/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2Fnext%2Dstore%2FShared%20Documents%2F01%20University%2FGenerative%20AI%20Campus%2FGitHub%20Copilot%2FMicrosoft%20GitHub%20Copilot%20for%20SWE%5FAdditional%20Hands%2Don%20Tutorial%2Epdf&parent=%2Fsites%2Fnext%2Dstore%2FShared%20Documents%2F01%20University%2FGenerative%20AI%20Campus%2FGitHub%20Copilot&p=true&ga=1"
+      target="_blank">Content and Questionnaire Templates</a>
+  </div>
+
+  <!-- Back Button Right-Aligned -->
+  <div class="d-flex justify-content-end mt-3 content pb-5">
+    <button class="btn btn-secondary" routerLink="/">Back</button>
+  </div>
+</div>

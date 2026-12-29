@@ -1,0 +1,178 @@
+<div class="container mt-4">
+  <!-- Heading -->
+  <div class="heading-strip mb-4">
+    <h2 class="heading-text">AD SALES EXPERT</h2>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'write'" (click)="setActiveTab('write')">Take Test</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'guidelines'"
+        (click)="setActiveTab('guidelines')">Guidelines</button>
+    </li>
+    <li class="nav-item">
+      <button class="nav-link" [class.active]="activeTab === 'status'" (click)="setActiveTab('status')">Status</button>
+    </li>
+  </ul>
+  
+  <!-- Write Answer -->
+  <div *ngIf="activeTab === 'write'">
+
+    <!-- ✅ Completed notice -->
+    <div *ngIf="submitted" class="alert alert-success" role="status">
+      <strong>Your test has been completed.</strong>
+    </div>
+
+    <ng-container *ngIf="!submitted">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <strong>Question {{ currentIndex + 1 }} of {{ questions.length || 0 }}</strong>
+        </div>
+        <span class="badge bg-danger fs-6 px-2 py-2" aria-live="polite">⏱ {{ formatTime(remainingSeconds) }}</span>
+      </div>
+
+      <div *ngIf="loading" class="alert alert-info">Loading questions…</div>
+      <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+      <ng-container *ngIf="!loading && !errorMsg && questions.length">
+        <h5 class="mb-2">{{ questions[currentIndex]?.questionText }}</h5>
+        <p class="text-muted mb-3">
+          Minimum words per question: <strong>{{ MIN_WORDS }}</strong>
+        </p>
+
+        <form [formGroup]="expertForm" novalidate>
+          <div class="small text-muted mb-2">
+            <span><strong>Words:</strong> {{ wordCounts[currentIndex] || 0 }}</span>
+            <span class="ms-3"><strong>Minimum 100 words required</strong></span>
+          </div>
+
+          <textarea formControlName="answer" class="form-control" rows="10"
+            placeholder="Write your answer for this question…" (input)="onAnswerInput()" [readonly]="submitted">
+          </textarea>
+
+          <div class="text-danger small mt-1" *ngIf="answer.invalid && answer.touched">
+            Please provide at least {{ MIN_WORDS }} words for this question.
+          </div>
+
+          <!-- Navigation -->
+          <div class="mt-3 d-flex">
+            <button type="button" class="btn btn-outline-secondary me-2" (click)="previousQuestion()"
+              [disabled]="currentIndex === 0 || submitted">
+              Back
+            </button>
+
+            <button type="button" class="btn btn-primary me-2" (click)="nextQuestion()"
+              *ngIf="currentIndex < questions.length - 1" [disabled]="submitted">
+              Next
+            </button>
+
+            <button type="button" class="btn btn-success ms-auto" (click)="requestSubmit()"
+              [disabled]="submitted || !attemptedAny">
+              Submit
+            </button>
+
+          </div>
+        </form>
+      </ng-container>
+    </ng-container>
+  </div>
+
+
+  <!-- Guidelines -->
+  <div *ngIf="activeTab === 'guidelines'" class="mt-3">
+    <h5>Evaluation Guidelines</h5>
+    <ul class="mb-2">
+      <li>Structure & clarity: articulate your approach end-to-end.</li>
+      <li>Use of data & metrics relevant to Ad Sales (e.g., GRP, CPM, ROI).</li>
+      <li>Strategic reasoning: demonstrate prioritization and trade-offs.</li>
+      <li>Practicality: actionable steps, dependencies, and risk mitigation.</li>
+      <li>Examples: where appropriate, illustrate with realistic scenarios.</li>
+    </ul>
+    <p class="text-muted small">
+      Tip: Break your response into sections (Context, Approach, Execution, Measurement, Risks).
+    </p>
+  </div>
+
+  <!-- Status -->
+  <div *ngIf="activeTab === 'status'" class="mt-3">
+    <h5>Submission Status</h5>
+
+    <ng-container *ngIf="submitted; else notSubmittedYet">
+      <p class="mb-1"><strong>Message:</strong> Your answers have been submitted wait for the result.</p>
+      <p class="mb-1"><strong>Status:</strong>
+        You have <strong>skipped {{ skippedCount }}</strong> question{{ skippedCount === 1 ? '' : 's' }}
+        and <strong>attempted {{ attemptedCount }}</strong>.
+      </p>
+      <p class="mb-1"><strong>Result:</strong> Not declared yet. </p>
+    </ng-container>
+
+    <ng-template #notSubmittedYet>
+      <p class="text-muted">No submission yet. Write your answer and submit to lock your response.</p>
+    </ng-template>
+  </div>
+
+  <!-- Back button -->
+  <div class="d-flex justify-content-end mt-4 mb-2">
+    <button class="btn btn-secondary" routerLink="/business/certification">Back</button>
+  </div>
+</div>
+
+<!-- ✅ Confirm Submit Modal -->
+<div class="modal fade" [class.show]="showConfirmSubmitModal"
+  [style.display]="showConfirmSubmitModal ? 'block' : 'none'" aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Submit Expert Answer</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="cancelSubmit()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit?</p>
+        <p class="text-muted small">
+          After submitting, editing will be disabled and your answer will be set for review.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" (click)="cancelSubmit()">Cancel</button>
+        <button class="btn btn-success" (click)="confirmSubmit()">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showConfirmSubmitModal"></div>
+
+<!-- ✅ Top-Center Leave Modal (tab switch + route leave) -->
+<div class="modal custom-top-center-modal" [class.show]="showLeaveTestModal"
+  [style.display]="showLeaveTestModal ? 'block' : 'none'" aria-modal="true" role="dialog"
+  aria-labelledby="leaveExpertTitle">
+  <div class="modal-dialog">
+    <div class="modal-content shadow">
+      <div class="modal-header">
+        <h5 id="leaveExpertTitle" class="modal-title">
+          {{ pendingLeaveReason === 'route-leave' ? 'Leave Page?' : 'Leave Test?' }}
+        </h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="onStayOnTest()"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">
+          {{ pendingLeaveReason === 'route-leave'
+          ? 'You are about to navigate away from this test.'
+          : 'You are switching away from the test.' }}
+        </p>
+        <small class="text-muted">
+          Your answer will be <strong>submitted immediately</strong>
+          {{ pendingLeaveReason === 'tab-switch' && pendingTab ? ' and you will be taken to the ' + (pendingTab ===
+          'guidelines' ? 'Guidelines' : 'Status') + ' tab.' : ' and your navigation will continue.' }}
+        </small>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" (click)="onStayOnTest()">Stay on Test</button>
+        <button class="btn btn-danger" (click)="onSubmitAndProceed()">Submit & Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade show" *ngIf="showLeaveTestModal"></div>

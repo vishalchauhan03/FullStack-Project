@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <!-- Blue Heading Strip with Text -->
+  <div class="heading-strip mb-4">
+    <h2 class="heading-text">AD SALES</h2>
+  </div>
+
+  <table class="document-table table table-bordered">
+    <thead>
+      <tr>
+        <th>Display name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let section of sections">
+        <!-- Section Row -->
+        <tr (click)="toggleSection(section)" class="section-row">
+          <td>
+            <i class="bi bi-folder-fill me-2"></i>
+            {{ section.name }}
+            <span class="arrow float-end" [class.open]="section.expanded">&#9654;</span>
+          </td>
+        </tr>
+
+        <!-- Documents Row -->
+        <ng-container *ngIf="section.expanded">
+          <tr class="documents-row" *ngFor="let doc of section.documents">
+            <td class="document-item ps-4">
+              <i class="bi bi-file-earmark-arrow-down me-2"></i>
+              <a [href]="doc.url" download>{{ doc.title }}</a>
+            </td>
+          </tr>
+        </ng-container>
+      </ng-container>
+    </tbody>
+  </table>
+
+  <!-- Back Button -->
+  <div class="d-flex justify-content-end mt-4 content pb-5">
+    <button class="btn btn-secondary" routerLink="/business">Back</button>
+  </div>
+</div>

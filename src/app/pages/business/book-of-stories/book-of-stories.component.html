@@ -1,0 +1,41 @@
+<div class="container mt-4">
+
+    <!-- Blue Heading Strip with Text -->
+    <div class="heading-strip mb-4">
+        <h2 class="heading-text">AD SALES</h2>
+    </div>
+
+
+    <!-- Buttons for Tabs -->
+    <div class="d-flex gap-2 mb-4">
+        <button class="btn btn-outline-primary" [class.active]="activeTab === 'ci'" (click)="setActiveTab('ci')">
+            CI REPORTING
+        </button>
+        <button class="btn btn-outline-primary" [class.active]="activeTab === 'linear'"
+            (click)="setActiveTab('linear')">
+            LINEAR AD SALES AND ON-AIR
+        </button>
+    </div>
+
+    <!-- Long Descriptive Cards -->
+    <div class="cards-wrapper">
+        <div class="row">
+            <div class="col" *ngFor="let section of sections">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3">{{ section.title }}</h5>
+                        <p class="card-text">{{ section.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="d-flex justify-content-end mt-4 content pb-5">
+        <button class="btn btn-secondary" routerLink="/business">Back</button>
+    </div>
+
+    <!-- Debug -->
+    <p *ngIf="sections.length === 0" class="text-danger mt-3">No content available</p>
+</div>

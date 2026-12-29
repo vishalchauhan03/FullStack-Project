@@ -1,0 +1,19 @@
+.container-fluid {
+    padding: 0;
+    margin: 0;
+    margin-top: -70px;
+    padding-top: 70px;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+}
+
+.carousel-item {
+    height: 550px;
+    width: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 550px;
+    object-fit: fill;
+}

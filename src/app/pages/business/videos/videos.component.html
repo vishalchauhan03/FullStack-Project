@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<div class="container mt-4">
+    <!-- Blue Heading Strip -->
+    <div class="heading-strip mb-4">
+        <h2 class="heading-text">AD SALES</h2>
+    </div>
+
+    <!-- Intro Text -->
+    <p class="mb-4">
+        Digital ad sales refers to the process of selling advertising space on digital mediums such as websites, blogs,
+        social media platforms, digital magazines, and other digital properties. The companies that own the digital
+        property
+        directly employ sales reps to maximize the revenue they earn from selling this ad space.
+    </p>
+
+    <!-- Video Links Section -->
+    <div *ngFor="let video of videos" class="row py-2 border-bottom">
+        <!-- Left Column: Icon + Link -->
+        <div class="col-md-4 d-flex align-items-start">
+            <i class="bi bi-file-earmark-play-fill me-2 video-icon"></i>
+            <a [href]="video.url" target="_blank" class="video-link">{{ video.title }}</a>
+        </div>
+
+        <!-- Right Column: Description -->
+        <div class="col-md-8 description-col">
+            <p class="video-desc mb-0">{{ video.description }}</p>
+        </div>
+    </div>
+
+
+    <!-- Back Button -->
+    <div class="d-flex justify-content-end mt-4 content pb-5">
+        <button class="btn btn-secondary" routerLink="/business">Back</button>
+    </div>
+</div>

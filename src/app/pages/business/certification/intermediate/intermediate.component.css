@@ -1,0 +1,125 @@
+/* Container
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+} */
+
+/* Heading Strip */
+.heading-strip {
+  background-color: #003366; /* Dark blue */
+  padding: 12px 20px;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.heading-text {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  border-bottom: 2px solid #ddd;
+}
+
+.nav-tabs .nav-link {
+  color: #002147;
+  font-weight: bold;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 10px 20px;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-bottom: 2px solid #002147;
+  color: #002147;
+}
+
+/* Question Section */
+h5 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+em {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Options */
+.form-check {
+  margin-bottom: 8px;
+}
+
+.form-check-input {
+  margin-right: 8px;
+}
+
+/* Buttons */
+.btn {
+  font-weight: bold;
+  padding: 8px 16px;
+}
+
+.btn-primary {
+  background-color: #002147;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #003366;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+
+/* Results Section */
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+/* Back Button Alignment */
+.d-flex.justify-content-end {
+  margin-top: 20px;
+}
+
+/* Top-center modal positioning */
+.custom-top-center-modal {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1055;
+  width: 100%;
+  max-width: 560px;
+}
+
+.custom-top-center-modal .modal-dialog {
+  margin: 0;
+  max-width: 100%;
+}
+
+.custom-top-center-modal .modal-content {
+  border-radius: 0.5rem;
+  animation: slideDown 160ms ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0);      opacity: 1; }
+}

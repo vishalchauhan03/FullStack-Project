@@ -1,0 +1,38 @@
+.heading-strip {
+  background-color: #003366;
+  padding: 10px 15px;
+}
+
+.heading-text {
+  color: #fff;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.description-col {
+  padding-left: 150px; /* Creates consistent gap from left column */
+}
+
+.row.border-bottom {
+  border-color: #ddd; /* Light gray for subtle separation */
+}
+
+.video-link {
+  font-weight: 500;
+  color: #d20000; /* Adjust to match theme */
+  text-decoration: none;
+}
+
+.video-link:hover {
+  text-decoration: underline;
+}
+
+.video-desc {
+  font-size: 14px;
+  color: #333;
+}
+.video-icon {
+  font-size: 18px;
+  color: #3c3c3c; /* Match theme color */
+}

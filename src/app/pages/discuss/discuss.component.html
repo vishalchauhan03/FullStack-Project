@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <div class="heading-strip mb-4">
+    <h2 class="heading-text">CREATE BLOG ENTRY</h2>
+  </div>
+
+  <!-- Title -->
+  <div class="mb-3">
+    <label for="title" class="form-label">Title<span class="required">*</span></label>
+    <input type="text" id="title" class="form-control" [(ngModel)]="blog.title" placeholder="Enter blog title" />
+  </div>
+
+  <!-- Body -->
+  <div class="mb-3">
+    <label for="body" class="form-label">Body<span class="required">*</span> <small>(Edit summary)</small></label>
+    <quill-editor [(ngModel)]="blog.body" [modules]="editorModules"
+      placeholder="Write your blog content here..."></quill-editor>
+  </div>
+
+
+  <!-- Text Format -->
+  <div class="mb-3">
+    <label for="textFormat" class="form-label">Text Format</label>
+    <select id="textFormat" class="form-select" [(ngModel)]="blog.textFormat">
+      <option value="filtered-html">Filtered HTML</option>
+      <option value="plain-text">Plain Text</option>
+    </select>
+    <small class="text-muted d-block mt-2 pointer-list">
+      <span>Web addresses and email addresses turn into links automatically.</span><br />
+      <span>Allowed HTML tags: &lt;a&gt;, &lt;em&gt;, &lt;strong&gt;, &lt;blockquote&gt;,&lt;code&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;,&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</span><br />
+      <span>Lines and Paragraphs break automatically.</span>
+    </small>
+  </div>
+
+  <!-- Business Preferences -->
+  <div class="mb-3">
+    <label for="businessPref" class="form-label">Business Preferences<span class="required">*</span></label>
+    <select id="businessPref" class="form-select" [(ngModel)]="blog.businessPref">
+      <option value="">-- Select Business Preference --</option>
+      <option value="ad-sales">Ad Sales</option>
+      <option value="marketing">Marketing</option>
+      <option value="content">Content</option>
+    </select>
+  </div>
+
+  <!-- Buttons -->
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" (click)="saveBlog()" [disabled]="!isFormValid()">
+      Save
+    </button>
+    <button class="btn btn-secondary" (click)="previewBlog()">Preview</button>
+  </div>
+</div>

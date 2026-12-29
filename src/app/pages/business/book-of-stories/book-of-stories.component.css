@@ -1,0 +1,71 @@
+/* Blue heading strip behind text */
+.heading-strip {
+  background-color: #003366; /* Dark blue */
+  padding: 10px 15px;
+}
+
+.heading-text {
+  color: #fff;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Buttons */
+.btn-outline-primary {
+  background-color: #d9d9d9;
+  color: #000;
+  border: none;
+  font-weight: 500;
+  border-radius: 0;
+  padding: 8px 16px;
+}
+
+.btn-outline-primary.active {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  background-color: #d9d9d9; /* Gray background */
+  border: 1px solid #cc0000; /* Thin red border */
+  border-radius: 0; /* Flat look */
+  color: #000;
+  min-height: 320px;
+}
+
+/* Card text and title */
+.card-title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Cards wrapper for vertical centering */
+.cards-wrapper {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  min-height: 60vh; /* Adjust based on your layout */
+}
+
+/* 5x1 grid layout with reduced spacing */
+.row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px; /* Reduced gap between cards */
+  margin: 0;
+}
+
+.row > .col {
+  flex: 0 0 19%; /* Slightly less than 20% for spacing */
+  max-width: 19%;
+}

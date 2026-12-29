@@ -1,0 +1,21 @@
+<div class="chatbot-container">
+  <div class="chatbot-avatar" [class.chat-open]="isOpen">
+    <img src="pngwing.com.png" alt="Chatbot Assistant" (click)="toggleChat()">   
+  </div>
+  
+  <div class="chat-window" [class.show]="isOpen">
+    <div class="message-bubble">
+      <p class="greeting">👋 Hello! I am here to assist you. How can I help you today?
+        <button (click)="toggleChat()">NAVIGATION SUGGESTIONS</button>
+      </p>  
+      <div class="suggestions" *ngIf="isOpen">
+        <button (click)="navigateTo('')">HOME</button>
+        <button (click)="navigateTo('smeconnect')">SME CONNECT</button>
+        <button (click)="navigateTo('business/certification')">CERTIFICATION</button>
+        <button (click)="navigateTo('contribute')">CONTRIBUTE</button>
+        <button (click)="navigateTo('skills')">SKILLS</button>
+        <button (click)="navigateTo('stories')">STORIES</button>
+      </div>
+    </div>
+  </div>
+</div>

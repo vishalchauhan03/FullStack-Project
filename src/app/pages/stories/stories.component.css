@@ -1,0 +1,342 @@
+.container-fluid {
+    /* padding: 2rem; */
+    /* box-shadow:
+        0px 4px 6px -1px rgba(0, 0, 0, 0.1); */
+    width: 90vw;
+    margin: 0 auto;   
+}
+
+.container {
+    background-color: #1a1a1a;
+    overflow: hidden;
+    height: 525px;
+    color: #fff;
+    max-width: 70%;
+    margin-bottom: 1rem;
+    margin-top: 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.heading-strip {
+    background-color: #003366;
+    padding: 10px 15px;
+    max-width: 70%;
+    margin: 20px auto 0 auto;
+}
+
+.heading-text {
+  color: #fff;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.header {
+    /* padding: 1.5rem; */
+    background-color: #003366;
+    /* margin-bottom: 2rem; */
+    margin-left: 120px;
+    margin-right: 120px;
+    margin-top: 20px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    text-align: center;
+    animation: slideRight 0.8s ease-out;
+}
+
+.content-wrapper {
+    max-width: 550px;
+    margin: 0 auto;
+    /* padding: 1rem; */
+}
+
+.timeline-container {
+    position: relative;
+    margin-left: -55px;
+    height: 100%;
+    padding: 1rem 0;
+    min-height: 40vh;
+    width: 90px;
+    /* Ensure container takes full viewport height */
+}
+
+.timeline-line {
+    position: absolute; 
+    left: calc(30% - 1px);
+    /* Precise alignment */
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, #0057b8 40%, #0057b8 60%, rgba(255,255,255,0.05) 100%);
+    /* background: linear-gradient(180deg,
+            rgba(0, 123, 255, 0) 0%,
+            rgba(0, 123, 255, 1) 15%,
+            rgba(0, 123, 255, 1) 85%,
+            rgba(0, 123, 255, 0) 100%); */
+    /* animation: glowLine 2s ease-in-out infinite; */
+}
+
+.timeline-dates {
+    position: relative;
+    border-right: 2px solid #007bff;
+    /* padding: 20px 0; */
+    height: 100%;
+}
+
+.timeline-nav {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.dates-list {
+  position: relative;
+  z-index: 1;
+  max-height: 500px; /* Adjust as needed */
+  max-width: auto;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 60px; /* Extra space for last item */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.dates-list::-webkit-scrollbar {
+  display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+
+.date-item {
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    /* height: 100%; */
+    width: auto;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeSlideIn 0.5s ease-out backwards;
+    animation-delay: calc(var(--index) * 100ms);
+}
+
+.date-item .year {
+    display: inline-block;
+    padding-left: 1rem;
+    position: relative;
+    font-size: 0.9rem;
+}
+
+.date-item .year:after {
+    content: '';
+    position: absolute;
+    left: -12px;
+    /* Adjusted for precise alignment */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 8px;
+    background: #333;
+    border-radius: 50%;
+    border: 2px solid #007bff;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.date-item:hover .year {
+    color: #007bff;
+    transform: translateX(-5px);
+}
+
+.date-item.active .year {
+    color: #007bff;
+    margin-left: 27px;
+    font-weight: bold;
+    font-size: 1.1em;
+    animation: scaleIn 0.3s ease-out;
+}
+
+.date-item.active .year:after {
+    background: #007bff;
+    /* transform: translateY(-50%) scale(1.3); */
+    box-shadow: 0 0 15px #007bff;
+    animation: pulse 2s infinite;
+}
+
+.content-container {
+    position: relative;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 110px;
+}
+
+.image-container {
+    width: 100%;
+    /* margin-left: 25%; */
+    margin-top: 30px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 7px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: scaleIn 0.5s ease-out;
+}
+
+.image-container img {
+    width: 100%;
+    height: 250px;
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+.content-text {
+    text-align: center;
+    min-height: 200px;
+    /* margin-left: 47%; */
+    /* padding: 1rem; */
+    /* background: rgba(255, 255, 255, 0.05); */
+    /* border-radius: 10px;
+    backdrop-filter: blur(10px); */
+    /* animation: fadeSlideIn 0.5s ease-out;
+    animation-delay: 0.2s;
+    transition: all 0.3s ease; */
+}
+
+/* .content-text:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+} */
+
+.content-text h3 {
+    color: #f0a500;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.content-text p {
+    color: #e0e0e0;
+    text-align: justify;
+    line-height: 1.4;
+    font-size: 0.7rem;
+    min-height: 120px;
+    /* border: 2px solid #007bff   ; */
+}
+
+.nav-arrow {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.nav-arrow.top {
+    top: -10px;
+}
+
+.nav-arrow.bottom {
+ position: absolute;
+ bottom: 20px;
+ 
+}
+
+.btn-link {
+    color: #007bff;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: scaleIn 0.3s ease-out;
+}
+
+.btn-link:hover {
+    color: #fff;
+    background: rgba(0, 87, 184, 0.6);
+    transform: scale(1.1);
+}
+
+.nav-arrow.disabled .btn-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes glowLine {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px #007bff;
+    }
+
+    50% {
+        box-shadow: 0 0 15px #007bff;
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+.timeline-content {
+    animation: fadeIn 0.3s ease-out;
+    width: 135%;
+    margin-left: 40px;
+    
+}

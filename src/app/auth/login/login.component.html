@@ -1,0 +1,86 @@
+<!-- Section: Design Block -->
+<section class="">
+    <!-- Jumbotron -->
+    <div class="px-4 py-5 px-md-5 text-center text-lg-start">
+        <div class="container">
+            <div class="row gx-lg-5 align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+
+                    <h1 class="my-4 display-4 fw-bold text-white">
+                        <span class="welcome-text">Welcome to</span><br>
+                        <span class="brand-text">NBCUniversal</span>
+                    </h1>
+                    <p class="intro-text">
+                        NBCUniversal is one of the world's leading media and entertainment companies. We create
+                        world-class content, distribute it across our portfolio of film, television, and streaming,
+                        and bring it to life through theme parks and immersive consumer experiences.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="card">
+                        <div class="card-body py-4 px-md-5">
+                            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                                <h4 class="mb-4 text-center text-black">Login</h4>
+
+
+                                <!-- Username or Employee ID -->
+                                <div class="form-outline mb-4">
+                                    <input type="text" class="form-control" placeholder="Username or EmployeeId"
+                                        formControlName="identifier"
+                                        [class.is-invalid]="f['identifier'].touched && f['identifier'].invalid" />
+                                    <div class="invalid-feedback" *ngIf="f['identifier'].errors?.['required']">
+                                        Username or Employee ID is required.
+                                    </div>
+                                </div>
+
+
+                                <!-- Password -->
+                                <div class="form-outline mb-4">
+                                    <input type="password" class="form-control" placeholder="Password"
+                                        formControlName="password"
+                                        [class.is-invalid]="f['password'].touched && f['password'].invalid" />
+                                    <div class="invalid-feedback" *ngIf="f['password'].errors?.['required']">
+                                        Password is required.
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="f['password'].errors?.['minlength']">
+                                        Minimum 6 characters.
+                                    </div>
+                                </div>
+
+
+                                <!-- Checkbox -->
+                                <div class="form-check d-flex justify-content-center mb-4">
+                                    <input class="form-check-input me-2" type="checkbox" value="" id="form2Example33"
+                                        unchecked />
+                                    <label class="form-check-label" for="form2Example33">
+                                        Subscribe to our newsletter
+                                    </label>
+                                </div>
+
+                                <!-- Submit button -->
+                                <button type="submit" data-mdb-button-init data-mdb-ripple-init
+                                    class="btn btn-primary btn-block mb-4 custom-btn">
+                                    Login
+                                </button>
+
+                                <!-- ✅ Success message -->
+                                <div *ngIf="showSuccess" class="alert alert-success mt-3" role="alert">
+                                    <strong> ✅Login successful</strong>
+                                </div>
+
+                                <!-- Register buttons -->
+                                <!-- <p class="mt-1 text-center">
+                                    Don't have an account? <a routerLink="/signup" class="text-blue">Signup</a>
+                                </p> -->
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Jumbotron -->
+</section>
+<!-- Section: Design Block -->

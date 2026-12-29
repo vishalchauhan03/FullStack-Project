@@ -1,0 +1,21 @@
+body, button, input, textarea {
+    font-family: 'Roboto', Arial, Helvetica, sans-serif;
+}
+.read-more-link {
+    color: #dc3545;      /* Red color (Bootstrap danger) */
+    text-decoration: none; /* Removes underline */
+}
+
+.custom-red-text {
+    color: #dc3545 !important; /* Bootstrap danger red */
+}
+.heading-strip {
+  background-color: #003366; /* Dark blue */
+  padding: 10px 15px;
+}
+.heading-text {
+  color: #fff;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}

@@ -1,0 +1,190 @@
+/* Container */
+/* .container {
+  max-width: 900px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+} */
+
+/* Heading Strip */
+.heading-strip {
+  background-color: #003366; /* Dark blue */
+  padding: 12px 20px;
+}
+
+.heading-text {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Main Content */
+h2 {
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+
+.highlight-basic {
+  font-weight: 700;
+  color: #2563eb; /* Blue tone */
+}
+
+/* Button Container */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.button-container .btn {
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 4px;
+  min-width: 120px;
+}
+
+/* Button Colors */
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+}
+
+.btn-warning {
+  background-color: #f0ad4e;
+  border: none;
+}
+
+.btn-success {
+  background-color: #5cb85c;
+  border: none;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+
+/* Hover Effects */
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Back Button Alignment */
+.d-flex.justify-content-end {
+  margin-top: 30px;
+}
+
+/* Target only this modal */
+.custom-width {
+  max-width: 800px; /* or any size you want */
+}
+.modal-title, .form-check-label{
+  color: red;
+}
+
+
+/* Card styling */
+.unlock-card {
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.unlock-card .badge {
+  min-width: 88px;
+}
+
+/* Subtle animation for helper lines */
+.helper-lines small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Optional: bounce lock emoji slightly */
+.helper-lines small span {
+  transform: translateY(0);
+  transition: transform 0.2s ease;
+}
+.helper-lines small:hover span {
+  transform: translateY(-2px);
+}
+
+
+/* Wrapper so we can show a hint even when button is disabled */
+.hint-wrapper-below {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Make it feel interactive when locked */
+.hint-wrapper-below.locked {
+  cursor: pointer;              /* hand cursor on hover */
+}
+
+/* Subtle disabled look for the actual button */
+button[disabled] {
+  cursor: not-allowed;          /* shows the disabled cursor on the button itself */
+  opacity: 0.75;                /* dim a bit */
+}
+
+/* -------- CSS-only hint bubble -------- */
+.hint-wrapper-below.locked::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);     /* place above the button */
+  transform: translateX(-50%);
+  background: #01305e;             /* dark bubble */
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  line-height: 1.25;
+  box-shadow: 0 6px 18px ;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 140ms ease, visibility 140ms ease, transform 140ms ease;
+  pointer-events: none;         /* do not block clicks */
+  z-index: 1000;
+}
+
+/* Little arrow under the bubble */
+.hint-wrapper-below.locked::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: #01305e transparent transparent transparent; /* triangle arrow */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 140ms ease, visibility 140ms ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Show hint on hover */
+.hint-wrapper-below.locked:hover::after,
+.hint-wrapper-below.locked:hover::before {
+  opacity: 0.95;
+  visibility: visible;
+}
+
+/* Optional: slight pop-up effect on show */
+.hint-wrapper-below.locked:hover::after {
+  transform: translateX(-50%) translateY(2px);
+}
+
+/* Optional: prevent hint from going outside on edges */
+/* .button-container.button-container {
+  position: relative;
+  overflow: visible;
+} */
