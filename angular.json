@@ -16,6 +16,8 @@
             "outputPath": "dist/ui-portal",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "outputMode": "static",
+            "prerender": false,
             "polyfills": [
               "zone.js"
             ],
