@@ -16,7 +16,7 @@
             "outputPath": "dist/ui-portal",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "prerender": false
+            "prerender": false,
             "polyfills": [
               "zone.js"
             ],
@@ -35,9 +35,7 @@
             ],
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
-            ],
-            
-            "outputMode": "server"
+            ]
           },
           "configurations": {
             "production": {
